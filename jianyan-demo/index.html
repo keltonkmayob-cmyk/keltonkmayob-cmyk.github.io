@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf8f4" />
+    <meta name="description" content="《见言》聊天万能工具箱移动端 UI 初稿：实时字幕、自然回复建议、语音生图与对话记录。" />
+    <title>见言｜聊天万能工具箱</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="portfolio-demo-bar" aria-label="作品集演示说明"><a href="../jianyan.html">返回作品集案例</a><span>「见言」交互初稿 · 使用示例字幕与本地绘图，不调用麦克风或生成模型。</span></aside>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="side-nav" aria-label="主导航">
+        <button class="brand" type="button" data-route="home" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">见</span>
+          <span class="brand-copy"><strong>见言</strong><small>聊天万能工具箱</small></span>
+        </button>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-route="home" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.7 12 3.8l8.5 6.9v8.1a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M9 20.5v-6h6v6"/></svg>
+            <span>首页</span>
+          </button>
+          <button class="nav-item" type="button" data-route="caption">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h6M15 10h2"/></svg>
+            <span>实时字幕</span>
+          </button>
+          <button class="nav-item" type="button" data-route="reply">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a4 4 0 0 1-4 4H9l-5 2v-5a6 6 0 0 1-1-3.3V9a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4z"/><path d="M8 10h8M8 14h5"/></svg>
+            <span>回复建议</span>
+          </button>
+          <button class="nav-item featured" type="button" data-route="voice-image">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/><path d="m18.5 3 .6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>
+            <span>语音生图</span><em>新</em>
+          </button>
+          <button class="nav-item" type="button" data-route="history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            <span>对话记录</span>
+          </button>
+        </nav>
+
+        <div class="side-card">
+          <span class="side-card-icon" aria-hidden="true">✦</span>
+          <strong>本周练习</strong>
+          <p>再完成 2 次对话练习，就能解锁「松弛感」风格。</p>
+          <div class="progress"><i style="width: 68%"></i></div>
+          <span class="progress-label">5 / 7 次</span>
+        </div>
+
+        <button class="profile-card" type="button" id="profileButton">
+          <span class="avatar">澄</span>
+          <span><strong>晚上好，小澄</strong><small>轻松模式 · 字号舒适</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="mobile-header">
+          <button class="brand compact" type="button" data-route="home" aria-label="返回首页"><span class="brand-mark">见</span><strong>见言</strong></button>
+          <div class="header-actions">
+            <button class="icon-button" type="button" id="fontButton" aria-label="调整字号"><span aria-hidden="true">Aa</span></button>
+            <button class="avatar-button" type="button" id="mobileProfileButton" aria-label="个人设置">澄</button>
+          </div>
+        </header>
+
+        <section class="screen active" id="screen-home" data-screen="home">
+          <div class="page-heading hero-heading">
+            <div>
+              <span class="eyebrow"><i class="online-dot"></i> 助手已就绪</span>
+              <h1>把“接不上话”，<br /><span>变成自然地回应。</span></h1>
+              <p>听清对方在说什么，给你刚刚好的回复灵感，也把脑海里的画面说出来。</p>
+            </div>
+            <button class="quiet-button desktop-only" type="button" id="homeFontButton"><span>Aa</span> 舒适字号</button>
+          </div>
+
+          <div class="home-grid">
+            <article class="listen-card surface dark-surface">
+              <div class="card-topline">
+                <div><span class="status-pill"><i></i> 实时字幕</span><small>普通话 · 自动降噪</small></div>
+                <button class="more-button light" aria-label="更多选项" type="button">•••</button>
+              </div>
+              <div class="conversation-stage">
+                <span class="speaker-tag">对方</span>
+                <p class="live-sentence" id="homeSentence">“最近工作有点累，周末想找个安静的地方走走。”</p>
+                <div class="wave paused" id="homeWave" aria-label="音频波形">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="listen-actions">
+                  <button class="round-action stop" type="button" id="endListenButton" aria-label="结束倾听"><span></span></button>
+                  <button class="round-action mic" type="button" id="listenButton" aria-label="开始倾听">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+                  </button>
+                  <button class="round-action bookmark" type="button" id="bookmarkButton" aria-label="收藏这句话">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11v16L12 17l-5.5 3.5z"/></svg>
+                  </button>
+                </div>
+                <span class="listen-hint" id="listenHint">点击播放示例字幕</span>
+              </div>
+            </article>
+
+            <article class="reply-card surface">
+              <div class="card-topline">
+                <div><span class="section-kicker">回复灵感</span><h2>这样说，会更自然</h2></div>
+                <button class="refresh-button" type="button" id="refreshReplies" aria-label="换一组回复">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7v4h-4M5 17v-4h4"/><path d="M7.2 8.2A6.5 6.5 0 0 1 18.7 11M5.3 13a6.5 6.5 0 0 0 11.5 2.8"/></svg>
+                  换一组
+                </button>
+              </div>
+              <div class="tone-selector" role="group" aria-label="回复语气">
+                <button class="tone active" type="button" data-tone="真诚">真诚</button>
+                <button class="tone" type="button" data-tone="轻松">轻松</button>
+                <button class="tone" type="button" data-tone="关心">关心</button>
+              </div>
+              <div class="reply-list" id="homeReplyList">
+                <button class="reply-option recommended" type="button"><span class="choice-index">A</span><span class="reply-text"><small>推荐 · 真诚</small><strong>“听起来你真的需要放松一下。要不要一起找个安静的公园走走？”</strong></span><span class="use-label">使用</span></button>
+                <button class="reply-option" type="button"><span class="choice-index">B</span><span class="reply-text"><small>轻松一点</small><strong>“那周末就把工作群静音吧，我知道一个人少景美的地方。”</strong></span><span class="use-label">使用</span></button>
+                <button class="reply-option" type="button"><span class="choice-index">C</span><span class="reply-text"><small>继续了解</small><strong>“你想去有树有水的地方，还是找间安静的咖啡店？”</strong></span><span class="use-label">使用</span></button>
+              </div>
+              <button class="custom-reply" type="button" data-route="reply"><span>＋</span> 自己写一句</button>
+            </article>
+          </div>
+
+          <div class="quick-section">
+            <div class="section-title-row"><div><span class="section-kicker">快捷开始</span><h2>今天想用见言做什么？</h2></div></div>
+            <div class="quick-grid">
+              <button class="quick-card coral" type="button" data-route="caption"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h7M15 10h2"/></svg></span><span><strong>听清每一句</strong><small>实时字幕 · 手语数字人</small></span><i>→</i></button>
+              <button class="quick-card mint" type="button" data-route="reply"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a4 4 0 0 1-4 4H9l-5 2v-5a6 6 0 0 1-1-3.3V9a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4z"/><path d="M8 10h8M8 14h5"/></svg></span><span><strong>不知道怎么回</strong><small>3 个自然回复建议</small></span><i>→</i></button>
+              <button class="quick-card plum" type="button" data-route="voice-image"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 9 13l3.5 3.5L15 14l5 4.5"/><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="15.5" cy="9.2" r="1.5"/></svg></span><span><strong>把想法说成画</strong><small>语音描述 · 一键生成</small></span><b>新功能</b><i>→</i></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-caption" data-screen="caption">
+          <div class="page-heading split-heading">
+            <div><span class="eyebrow coral-text">实时字幕</span><h1>听见，也看见。</h1><p>环境再嘈杂，也不错过对话里的重要信息。</p></div>
+            <div class="mode-toggle" role="group" aria-label="场景模式"><button class="active" type="button">日常</button><button type="button">会议</button><button type="button">跨语言</button></div>
+          </div>
+          <div class="caption-layout">
+            <article class="caption-panel surface">
+              <div class="caption-toolbar"><span><i class="online-dot"></i><strong id="captionStatus">等待开始</strong></span><div><button class="icon-button" id="clearCaption" type="button" aria-label="清空字幕">清</button><button class="icon-button" type="button" aria-label="字幕设置">⚙</button></div></div>
+              <div class="transcript" id="transcript">
+                <div class="transcript-line muted"><span class="speaker-avatar one">林</span><div><small>林然 · 刚刚</small><p>你之前说的那家书店，周末是不是也开门？</p></div></div>
+                <div class="transcript-line"><span class="speaker-avatar me">我</span><div><small>我 · 刚刚</small><p>开门的，二楼还有一个很安静的咖啡区。</p></div></div>
+                <div class="transcript-line current"><span class="speaker-avatar one">林</span><div><small>林然 · 正在说</small><p>那挺好的，我们可以下午过去，顺便看看最近的新书。</p><span class="typing-dots"><i></i><i></i><i></i></span></div></div>
+              </div>
+              <div class="caption-controls"><button class="secondary-button" type="button" id="markCaption">＋ 标记重点</button><button class="primary-button mic-button" type="button" id="captionMic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span>开始字幕</span></button><button class="secondary-button" type="button" id="saveCaption">保存记录</button></div>
+            </article>
+            <aside class="settings-panel surface">
+              <div class="sign-avatar-demo">
+                <div class="sign-demo-head"><span><i></i> 手语数字人</span><em>演示模式</em></div>
+                <div class="sign-avatar-stage" id="signAvatarStage">
+                  <span class="sign-halo"></span>
+                  <svg viewBox="0 0 240 230" role="img" aria-label="正在做手语动作的数字人动画">
+                    <path class="sign-backdrop" d="M31 174c23-48 48-65 89-65s73 25 91 65v56H31z"/>
+                    <circle class="sign-neck" cx="120" cy="105" r="15"/>
+                    <path class="sign-body" d="M74 220c2-56 17-89 46-89s44 33 46 89z"/>
+                    <circle class="sign-head" cx="120" cy="79" r="40"/>
+                    <path class="sign-hair" d="M81 76c3-37 23-51 45-47 24 4 37 24 33 49-13-4-22-13-27-27-10 17-27 25-51 25z"/>
+                    <circle class="sign-eye" cx="106" cy="81" r="2.5"/><circle class="sign-eye" cx="134" cy="81" r="2.5"/>
+                    <path class="sign-smile" d="M111 96c6 5 12 5 18 0"/>
+                    <g class="sign-arm sign-arm-left"><path d="M92 151c-18 9-31 25-36 44"/><circle cx="54" cy="198" r="9"/><path class="sign-fingers" d="m48 194-7-5m10 3-4-8m8 8v-9"/></g>
+                    <g class="sign-arm sign-arm-right"><path d="M148 151c18 8 31 23 35 42"/><circle cx="184" cy="196" r="9"/><path class="sign-fingers" d="m188 192 7-6m-10 5 4-9m-8 9-1-9"/></g>
+                  </svg>
+                  <span class="sign-live"><i></i> 正在同步手语</span>
+                </div>
+                <p id="signSentence">“我们可以下午过去，顺便看看最近的新书。”</p>
+                <div class="sign-demo-foot"><span>正式版可接入 SignLLM</span><button type="button" id="toggleSignDemo">暂停演示</button></div>
+              </div>
+              <span class="section-kicker">显示设置</span><h2>看得更舒服</h2>
+              <label class="range-setting"><span><strong>字幕大小</strong><output id="fontSizeOutput">20</output></span><input type="range" min="17" max="28" value="20" id="captionSize" /></label>
+              <div class="setting-row"><span><strong>说话人区分</strong><small>用颜色与头像标记</small></span><button class="switch active" type="button" aria-label="切换说话人区分"><i></i></button></div>
+              <div class="setting-row"><span><strong>环境降噪</strong><small>适合咖啡馆与街道</small></span><button class="switch active" type="button" aria-label="切换环境降噪"><i></i></button></div>
+              <div class="setting-row"><span><strong>方言优化</strong><small>自动识别常见口音</small></span><button class="switch" type="button" aria-label="切换方言优化"><i></i></button></div>
+              <div class="privacy-note"><span>✓</span><p><strong>隐私优先</strong><br />这里使用示例字幕，公开演示不会录音或保存对话。</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-reply" data-screen="reply">
+          <div class="page-heading split-heading">
+            <div><span class="eyebrow mint-text">回复建议</span><h1>有温度，也有分寸。</h1><p>不是替你说话，而是在卡壳时递来一句灵感。</p></div>
+            <button class="quiet-button" type="button" id="replyHistoryButton">最近使用</button>
+          </div>
+          <div class="reply-workspace">
+            <article class="context-card surface">
+              <div class="field-label"><span>对方说</span><button type="button" id="pasteDemo">粘贴示例</button></div>
+              <textarea id="replyContext" rows="4" placeholder="输入对方刚刚说的话…">最近总觉得自己什么都做不好，有点提不起劲。</textarea>
+              <div class="context-meta"><span>场景</span><div class="chip-row"><button class="choice-chip active" type="button">朋友</button><button class="choice-chip" type="button">同事</button><button class="choice-chip" type="button">家人</button><button class="choice-chip" type="button">初识</button></div></div>
+              <div class="context-meta"><span>语气</span><div class="chip-row"><button class="choice-chip active" type="button">温柔</button><button class="choice-chip" type="button">轻松</button><button class="choice-chip" type="button">直接</button><button class="choice-chip" type="button">幽默</button></div></div>
+              <button class="primary-button wide" type="button" id="generateReplies"><span>生成自然回复</span><b>⌘ ↵</b></button>
+            </article>
+            <article class="result-card surface">
+              <div class="card-topline"><div><span class="section-kicker">3 个建议</span><h2>选一句像你说的话</h2></div><button class="refresh-button" type="button" id="refreshReplyPage">↻ 换一组</button></div>
+              <div class="large-replies" id="largeReplies">
+                <button class="large-reply selected" type="button"><span class="choice-index">A</span><div><small>温柔陪伴</small><p>“听起来你最近真的很累。你不需要一下子把所有事都做好，我在这儿，想说什么都可以。”</p></div><span class="checkmark">✓</span></button>
+                <button class="large-reply" type="button"><span class="choice-index">B</span><div><small>具体关心</small><p>“是最近哪件事让你最难受？如果你愿意，我们可以先从那一件慢慢聊。”</p></div><span class="checkmark">✓</span></button>
+                <button class="large-reply" type="button"><span class="choice-index">C</span><div><small>轻松鼓励</small><p>“先别急着给自己打分。今晚先好好吃顿饭，剩下的我们明天再一起想。”</p></div><span class="checkmark">✓</span></button>
+              </div>
+              <div class="result-actions"><button class="secondary-button" type="button" id="editReply">调整一下</button><button class="primary-button" type="button" id="copyReply">复制这句</button></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-voice-image" data-screen="voice-image">
+          <div class="page-heading split-heading voice-heading">
+            <div><span class="eyebrow plum-text"><i class="sparkle">✦</i> 语音生图</span><h1>闭上眼说，<br class="mobile-break" />睁开眼看。</h1><p>可输入画面描述，也可用示例体验从描述到画面的过程。</p></div>
+            <div class="draft-badge"><i></i><span><strong>初稿体验</strong><small>示例描述 + 本地画面模拟</small></span></div>
+          </div>
+
+          <div class="voice-image-layout">
+            <article class="voice-control surface">
+              <div class="step-label"><span>01</span><div><strong>描述你的画面</strong><small>可输入文字，或填入示例</small></div></div>
+              <div class="voice-input-box" id="voiceInputBox">
+                <textarea id="imagePrompt" rows="4" placeholder="例如：夕阳下，一只橘猫坐在海边的长椅上，温柔的插画风格…">夕阳下，一只橘猫坐在海边的长椅上，远处有缓慢转动的风车，温柔治愈的插画风格</textarea>
+                <div class="voice-recorder">
+                  <button class="voice-orb" type="button" id="voiceRecordButton" aria-label="填入示例画面描述">
+                    <span class="orb-ring"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+                  </button>
+                  <span id="recordHint">点击填入示例描述，也可以直接输入</span>
+                </div>
+              </div>
+
+              <div class="step-label compact-step"><span>02</span><div><strong>选择画面感觉</strong><small>简单选，不用懂参数</small></div></div>
+              <div class="style-cards" role="group" aria-label="画面风格">
+                <button class="style-card active" type="button" data-style="治愈插画"><span class="style-preview style-healing"><i></i></span><strong>治愈插画</strong><small>温柔 · 柔和</small></button>
+                <button class="style-card" type="button" data-style="电影感"><span class="style-preview style-film"><i></i></span><strong>电影感</strong><small>光影 · 叙事</small></button>
+                <button class="style-card" type="button" data-style="国风水墨"><span class="style-preview style-ink"><i></i></span><strong>国风水墨</strong><small>留白 · 雅致</small></button>
+              </div>
+
+              <div class="ratio-row"><span><strong>画面比例</strong><small>适合头像、壁纸与分享</small></span><div class="ratio-picker"><button class="active" type="button" data-ratio="1:1">1:1</button><button type="button" data-ratio="4:3">4:3</button><button type="button" data-ratio="9:16">9:16</button></div></div>
+              <button class="generate-button" type="button" id="generateImage"><span>✦</span> 生成我的画面 <small>约 3 秒</small></button>
+              <p class="generation-note">原型说明：当前使用本地绘图模拟生成效果，不读取麦克风。</p>
+            </article>
+
+            <article class="image-preview-card surface">
+              <div class="preview-toolbar"><div><span class="section-kicker">画面预览</span><strong id="previewTitle">晚风里的橘猫</strong></div><div><button class="icon-button" type="button" id="favoriteImage" aria-label="收藏画面">♡</button><button class="icon-button" type="button" id="downloadImage" aria-label="下载画面">↓</button></div></div>
+              <div class="art-frame square" id="artFrame">
+                <canvas id="artCanvas" width="900" height="900" aria-label="生成的画面预览"></canvas>
+                <div class="generating-overlay" id="generatingOverlay"><span class="loader-spark">✦</span><strong>正在听懂你的想象…</strong><small id="generatingText">整理画面元素</small><div class="loading-track"><i></i></div></div>
+                <div class="art-caption"><span>治愈插画</span><p>“夕阳下，一只橘猫坐在海边…”</p></div>
+              </div>
+              <div class="preview-footer"><span><i>✓</i> 已为你优化描述细节</span><button type="button" id="regenerateImage">↻ 再生成一张</button></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-history" data-screen="history">
+          <div class="page-heading split-heading"><div><span class="eyebrow">对话记录</span><h1>重要的话，都在这里。</h1><p>这里展示内置的示例记录，不会保存你的输入。</p></div><button class="primary-button" type="button" id="exportHistory">导出记录</button></div>
+          <div class="history-layout">
+            <div class="history-list surface">
+              <div class="history-filter"><div class="search-box"><span>⌕</span><input aria-label="搜索记录" id="historySearch" placeholder="搜索说过的话…" /></div><div class="chip-row"><button class="choice-chip active" type="button">全部</button><button class="choice-chip" type="button">已收藏</button><button class="choice-chip" type="button">语音生图</button></div></div>
+              <div class="date-label">今天</div>
+              <button class="history-item active" type="button" data-keywords="周末 公园 安静"><span class="history-icon coral-bg">字</span><span><strong>周末散心计划</strong><small>18:36 · 12 分钟 · 3 个重点</small><p>“最近工作有点累，周末想找个安静的地方走走…”</p></span><i>›</i></button>
+              <button class="history-item" type="button" data-keywords="橘猫 海边 图片"><span class="history-icon plum-bg">图</span><span><strong>晚风里的橘猫</strong><small>17:08 · 语音生图</small><p>治愈插画 · 1:1 · 已收藏</p></span><i>›</i></button>
+              <div class="date-label">昨天</div>
+              <button class="history-item" type="button" data-keywords="小组作业 会议"><span class="history-icon mint-bg">会</span><span><strong>小组作业讨论</strong><small>20:14 · 28 分钟 · 5 个重点</small><p>“那我们下周三之前先完成第一版…”</p></span><i>›</i></button>
+            </div>
+            <aside class="history-detail surface"><div class="empty-illustration"><span></span><i></i><b>✦</b></div><h2>周末散心计划</h2><p>记录了 12 分钟的对话，并整理出 3 个重点。</p><div class="detail-stat"><span><strong>3</strong><small>重点</small></span><span><strong>5</strong><small>回复建议</small></span><span><strong>2</strong><small>已收藏</small></span></div><button class="secondary-button wide" type="button" id="viewTranscript">查看完整记录</button></aside>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="移动端主导航">
+        <button class="active" type="button" data-route="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.7 12 3.8l8.5 6.9v8.1a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M9 20.5v-6h6v6"/></svg><span>首页</span></button>
+        <button type="button" data-route="caption"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h6M15 10h2"/></svg><span>字幕</span></button>
+        <button class="voice-tab" type="button" data-route="voice-image"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></i><span>声绘</span></button>
+        <button type="button" data-route="reply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a4 4 0 0 1-4 4H9l-5 2v-5a6 6 0 0 1-1-3.3V9a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4z"/><path d="M8 10h8M8 14h5"/></svg><span>回复</span></button>
+        <button type="button" data-route="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>记录</span></button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><p>已完成</p></div>
+
+    <dialog class="profile-dialog" id="profileDialog">
+      <form method="dialog">
+        <div class="dialog-head"><div><span class="avatar large">澄</span><span><strong>小澄</strong><small>体验版用户</small></span></div><button value="close" aria-label="关闭">×</button></div>
+        <h3>阅读偏好</h3>
+        <label class="dialog-option"><span><strong>舒适字号</strong><small>所有文字更大一些</small></span><button class="switch active" type="button" id="dialogFontSwitch"><i></i></button></label>
+        <label class="dialog-option"><span><strong>减少动态效果</strong><small>关闭波形与过渡动画</small></span><button class="switch" type="button" id="motionSwitch"><i></i></button></label>
+        <div class="dialog-privacy">🔒 公开原型不录音，也不保存对话。</div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
