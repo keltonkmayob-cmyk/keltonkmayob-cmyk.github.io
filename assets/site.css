@@ -79,3 +79,11 @@ h1,h2,h3{line-height:1.18}
 @media(max-width:740px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero-figure{max-width:530px}.hero-figure img{aspect-ratio:2/1;object-fit:cover}.nav{min-height:62px}.cards{gap:1rem}.section-head{align-items:start;flex-direction:column;gap:.35rem}}
 @media(max-width:540px){.wrap{width:calc(100% - 2rem)}.cards,.flow,.facts{grid-template-columns:1fr}.facts div+div{border-left:none;border-top:1px solid var(--line)}.nav-links a{font-size:.87rem}.nav-links{gap:.78rem}.brand img{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Project covers and demo entry */
+.hero-figure img.project-cover,.project figure img.project-cover,.case-image img.project-cover{aspect-ratio:auto;object-fit:contain}
+.site58-case-cover{margin:0 0 2rem;max-width:none}
+.demo-action{margin-top:1.35rem}
+.cta.cta-demo{min-height:58px;justify-content:center;padding:.75rem 1.45rem;border:2px solid #392350;border-radius:.4rem;background:#392350;color:#fff;font-size:clamp(1.18rem,1rem + .65vw,1.55rem);font-weight:800;box-shadow:0 3px 0 #8d76b0}
+.cta.cta-demo:hover{background:#51336d;border-color:#51336d}
+.cta.cta-demo:focus-visible{outline-color:#51336d}
