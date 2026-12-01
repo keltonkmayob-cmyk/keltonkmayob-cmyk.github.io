@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" fill="none">
+<defs><linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#142b28"/><stop offset="1" stop-color="#111817"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#8ab29f" stroke-opacity=".13"/></pattern><radialGradient id="glow"><stop stop-color="#c7ff5b" stop-opacity=".24"/><stop offset="1" stop-color="#c7ff5b" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#bg)" d="M0 0h760v480H0z"/><path fill="url(#grid)" d="M0 0h760v480H0z"/>
+<ellipse cx="435" cy="242" rx="225" ry="198" fill="url(#glow)"/>
+<g stroke="#618777" stroke-width="1.2"><path d="M0 0l309 166h138L760 0M0 480l309-161h138l313 161M309 166v153m138-153v153M0 98l248 110v86L0 393m760-295L507 208v86l253 99M101 55v372m84-327v282m57-252v222m415-297v372m-84-327v282m-57-252v222M74 444h612M138 410h484M195 380h370M245 353h270M295 327h170M161 480l170-161m268 161L429 319m-49 0v161"/></g>
+<g stroke="#c9ff65" stroke-width="2"><path d="M325 319V181h106v138M331 305V189h94v116M378 190v115"/><path d="M352 321l-55 75h166l-55-75" stroke-dasharray="7 8"/><path d="M360 394h40m-20-20v40" opacity=".9"/><circle cx="380" cy="394" r="19"/></g>
+<path d="M82 71h66m-66 0v36m596-36h-66m66 0v36M82 409h30m-30 0v-25m596 25h-30m30 0v-25" stroke="#9fc7ad" stroke-width="1.5"/>
+<g fill="#c9ff65" font-family="monospace" font-size="14" letter-spacing="2"><text x="96" y="98">INTERACTION STUDY</text><text x="527" y="407">VR / UE5</text></g></svg>
