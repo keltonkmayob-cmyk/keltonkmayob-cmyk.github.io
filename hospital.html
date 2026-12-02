@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恐怖医院 · 邓伟</title><meta name="description" content="以废弃医院为舞台的第一人称恐怖探索与谜题交互原型。"><meta name="theme-color" content="#160d0c">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=horror-hospital"></head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="site-top"><nav class="nav wrap" aria-label="主导航"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="31" height="31">邓伟</a><div class="nav-links"><a href="index.html#work">项目</a><a href="index.html#about">关于</a></div></nav></header>
+<main id="main"><section class="case-hero case-horror"><div class="wrap"><a class="back" href="index.html#work">返回精选项目</a><p class="eyebrow">关卡设计 / 第一人称恐怖探索</p><h1>恐怖医院</h1><p class="intro">以废弃医院为舞台的可运行探索原型。通过冷白接待区、低照度病房与红光走廊的连续变化，让空间本身承担引导、压迫和叙事功能。</p></div></section>
+<div class="wrap case-content">
+<figure class="case-image horror-case-cover"><img class="project-cover" src="assets/hospital-cover.webp" alt="红光照亮的医院走廊，前景是病床，远处为带文字提示的谜题门" width="1400" height="788"><figcaption class="muted">恐怖医院 · 从实机录屏中节选并调整的项目封面</figcaption></figure>
+<dl class="facts"><div><dt>项目形态</dt><dd>第一人称探索 Demo</dd></div><div><dt>设计重点</dt><dd>空间节奏 · 氛围引导</dd></div><div><dt>交互内容</dt><dd>环境探索 · 门锁谜题</dd></div></dl>
+<section class="case-section"><h2>体验设计</h2><p>展示段落从相对安全、可辨识的接待区开始，逐步进入更狭窄、更暗的病房与走廊。冷色环境、红色告警光和异常身影形成递进，让玩家在移动中不断重新判断前方是否安全。</p>
+<ol class="flow horror-flow"><li><p class="eyebrow">辨认</p><h3>用地标建立方向</h3><p>接待台、候诊椅和病床提供清晰轮廓，帮助玩家快速理解医院空间。</p></li><li><p class="eyebrow">施压</p><h3>用光色改变情绪</h3><p>从冷白照明过渡到红色走廊，把环境变化转化为危险即将发生的信号。</p></li><li><p class="eyebrow">验证</p><h3>用谜题形成闭环</h3><p>门前提示与输入界面组成观察、判断、确认的交互流程，让探索产生明确目标。</p></li></ol></section>
+<section class="case-section video-section" aria-labelledby="hospital-video-title"><h2 id="hospital-video-title">实机流程展示</h2><p>69 秒录屏展示接待区、病房与走廊的空间过渡，以及异常身影、红光段落和门锁输入交互。视频记录的是当前可运行原型，不代表完整关卡已经完成。</p>
+<figure class="case-video"><video id="hospital-demo" controls preload="metadata" playsinline poster="assets/hospital-cover.webp" aria-label="恐怖医院实机流程展示">当前浏览器不支持视频播放，请升级浏览器后重试。</video><p id="hospital-video-status" class="video-status" role="status">正在加载演示视频（约 3.3 MB）…</p><figcaption class="muted">恐怖医院 · 第一人称关卡与谜题交互录屏 · 01:09</figcaption></figure></section>
+<section class="case-section"><h2>当前完成度</h2><p>现阶段已经形成可浏览的医院空间、连续的氛围变化和一个可识别的门锁谜题节点。作品重点是验证空间引导与恐怖节奏；后续仍可继续补充更完整的目标链、失败反馈和关卡收束。</p></section>
+<nav class="next" aria-label="项目导航"><a href="index.html#work">所有项目</a><a href="vr.html">下一个项目：SITE58地下监控室</a></nav></div></main>
+<footer class="site-footer"><div class="wrap footer-row"><span>邓伟 · 游戏设计作品集</span><a href="index.html">作品集首页</a></div></footer>
+<script>
+(function(){
+  const video=document.getElementById('hospital-demo');
+  const status=document.getElementById('hospital-video-status');
+  const parts=Array.from({length:5},(_,i)=>`assets/hospital-video/hospital-demo.part${String(i).padStart(2,'0')}`);
+  Promise.all(parts.map(async path=>{const response=await fetch(path);if(!response.ok)throw new Error(path);return new Uint8Array(await response.arrayBuffer());}))
+    .then(chunks=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));video.src=url;status.textContent='视频已就绪，可点击播放';video.addEventListener('loadedmetadata',()=>{status.hidden=true;},{once:true});window.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});})
+    .catch(()=>{status.textContent='视频暂时加载失败，请刷新页面后重试。';status.classList.add('is-error');});
+})();
+</script>
+</body></html>
+
