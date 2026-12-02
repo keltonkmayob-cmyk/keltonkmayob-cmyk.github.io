@@ -134,21 +134,38 @@ $$('.mode-toggle button').forEach((button) => button.addEventListener('click', (
 }));
 $$('.switch').forEach((button) => button.addEventListener('click', () => button.classList.toggle('active')));
 
-$('#captionSize').addEventListener('input', (event) => {
-  $('#fontSizeOutput').value = event.target.value;
-  $$('.transcript-line p').forEach((line) => line.style.fontSize = `${event.target.value}px`);
-});
+const captionTranscript = $('#transcript');
+const sampleCaptionLines = Array.from(captionTranscript.children, (line) => line.cloneNode(true));
+let captionsCleared = false;
+
+function applyCaptionSize() {
+  const size = $('#captionSize').value;
+  $('#fontSizeOutput').value = size;
+  $$('.transcript-line p', captionTranscript).forEach((line) => line.style.fontSize = `${size}px`);
+}
+
+$('#captionSize').addEventListener('input', applyCaptionSize);
 $('#clearCaption').addEventListener('click', () => {
-  $('#transcript').innerHTML = '<div class="transcript-line muted"><span class="speaker-avatar one">…</span><div><small>字幕已清空</small><p>轻触下方按钮，开始新的实时字幕。</p></div></div>';
+  captionTranscript.innerHTML = '<div class="transcript-line muted"><span class="speaker-avatar one">…</span><div><small>字幕已清空</small><p>点击「开始字幕」重新查看示例对话。</p></div></div>';
+  captionsCleared = true;
+  state.captioning = false;
+  $('#captionStatus').textContent = '等待开始';
+  $('#captionMic').querySelector('span').textContent = '开始字幕';
+  applyCaptionSize();
   showToast('字幕已清空');
 });
 $('#markCaption').addEventListener('click', () => showToast('已标记当前内容'));
 $('#saveCaption').addEventListener('click', () => showToast('已演示保存操作，未写入记录'));
 $('#captionMic').addEventListener('click', (event) => {
   state.captioning = !state.captioning;
-  $('#captionStatus').textContent = state.captioning ? '正在转写' : '已暂停';
+  if (state.captioning && captionsCleared) {
+    captionTranscript.replaceChildren(...sampleCaptionLines.map((line) => line.cloneNode(true)));
+    captionsCleared = false;
+    applyCaptionSize();
+  }
+  $('#captionStatus').textContent = state.captioning ? '正在播放示例字幕' : '已暂停';
   event.currentTarget.querySelector('span').textContent = state.captioning ? '暂停字幕' : '继续字幕';
-  showToast(state.captioning ? '实时字幕已开启' : '实时字幕已暂停');
+  showToast(state.captioning ? '示例字幕已开启' : '示例字幕已暂停');
 });
 $('#toggleSignDemo').addEventListener('click', (event) => {
   const stage = $('#signAvatarStage');
