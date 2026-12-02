@@ -1,7 +1,17 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>见言 JIANYAN · 邓伟</title><meta name="description" content="面向听障人士的可视化沟通 UI 设计与前端演示案例。"><meta name="theme-color" content="#15201c">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=site58"></head>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=site58"><style>
+.jianyan-showcase{margin-top:1.8rem}
+.jianyan-showcase h3{font-size:clamp(1.25rem,3vw,1.65rem);margin-bottom:.35rem}
+.jianyan-showcase .muted{margin-bottom:1rem}
+.jianyan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.45rem,2.25vw,1.5rem);list-style:none;margin:0;padding:0;max-width:920px}
+.jianyan-grid li{min-width:0}
+.jianyan-grid a{display:block;text-decoration:none;color:#392350}
+.jianyan-grid a:hover .screen-label{text-decoration:underline}
+.jianyan-grid img{border:1px solid #d1c6df;border-radius:clamp(.3rem,1.1vw,.78rem);background:#fcfcf8}
+.screen-label{display:block;margin:.35rem 0 0;text-align:center;font-size:clamp(.875rem,2.5vw,1rem);line-height:1.4}
+</style></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="site-top"><nav class="nav wrap" aria-label="主导航"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="31" height="31">邓伟</a><div class="nav-links"><a href="index.html#work">项目</a><a href="index.html#about">关于</a></div></nav></header>
 <main id="main"><section class="case-hero"><div class="wrap"><a class="back" href="index.html#work">返回精选项目</a><p class="eyebrow">UI / 前端演示</p><h1>见言 JIANYAN</h1><p class="intro">面向听障人士的可视化沟通项目，探索怎样用界面组织多种表达方式，让沟通不必只依赖声音。</p><p class="demo-action"><a class="cta cta-demo" href="jianyan-demo/">打开交互演示</a></p></div></section>
@@ -11,7 +21,19 @@
 <ul class="flow lav"><li><p class="eyebrow">阅读</p><h3>信息层级</h3><p>先让沟通内容本身容易定位和理解。</p></li>
 <li><p class="eyebrow">表达</p><h3>多模态沟通</h3><p>用可视化界面承载不同表达方式，降低对声音的依赖。</p></li>
 <li><p class="eyebrow">演示</p><h3>界面与流程</h3><p>用前端演示呈现界面设计和交互方向。</p></li></ul>
-<figure class="case-image"><img src="assets/ui.svg" alt="以重叠信息卡片表现可视化沟通的概念插画" width="760" height="480"><figcaption class="muted">视觉概念示意 · 非原型截图</figcaption></figure></section>
+<section class="jianyan-showcase" aria-labelledby="jianyan-showcase-title">
+<h3 id="jianyan-showcase-title">界面展示</h3>
+<p class="muted">点击截图查看大图。</p>
+<ul class="jianyan-grid">
+  <li><a href="assets/jianyan-gallery/screen-01.webp" target="_blank" rel="noopener" aria-label="开屏 · 看见对话，在新标签页查看大图"><img src="assets/jianyan-gallery/screen-01.webp" alt="开屏 · 看见对话界面截图" width="828" height="1792" loading="lazy" decoding="async"><span class="screen-label">开屏 · 看见对话</span></a></li>
+  <li><a href="assets/jianyan-gallery/screen-02.webp" target="_blank" rel="noopener" aria-label="开屏 · 自然回应，在新标签页查看大图"><img src="assets/jianyan-gallery/screen-02.webp" alt="开屏 · 自然回应界面截图" width="828" height="1792" loading="lazy" decoding="async"><span class="screen-label">开屏 · 自然回应</span></a></li>
+  <li><a href="assets/jianyan-gallery/screen-03.webp" target="_blank" rel="noopener" aria-label="开屏 · 声音成画，在新标签页查看大图"><img src="assets/jianyan-gallery/screen-03.webp" alt="开屏 · 声音成画界面截图" width="828" height="1792" loading="lazy" decoding="async"><span class="screen-label">开屏 · 声音成画</span></a></li>
+  <li><a href="assets/jianyan-gallery/screen-04.webp" target="_blank" rel="noopener" aria-label="首页，在新标签页查看大图"><img src="assets/jianyan-gallery/screen-04.webp" alt="首页界面截图" width="828" height="1792" loading="lazy" decoding="async"><span class="screen-label">首页</span></a></li>
+  <li><a href="assets/jianyan-gallery/screen-05.webp" target="_blank" rel="noopener" aria-label="实时字幕，在新标签页查看大图"><img src="assets/jianyan-gallery/screen-05.webp" alt="实时字幕界面截图" width="828" height="1792" loading="lazy" decoding="async"><span class="screen-label">实时字幕</span></a></li>
+  <li><a href="assets/jianyan-gallery/screen-06.webp" target="_blank" rel="noopener" aria-label="回复建议，在新标签页查看大图"><img src="assets/jianyan-gallery/screen-06.webp" alt="回复建议界面截图" width="828" height="1792" loading="lazy" decoding="async"><span class="screen-label">回复建议</span></a></li>
+  <li><a href="assets/jianyan-gallery/screen-07.webp" target="_blank" rel="noopener" aria-label="语音生图，在新标签页查看大图"><img src="assets/jianyan-gallery/screen-07.webp" alt="语音生图界面截图" width="828" height="1792" loading="lazy" decoding="async"><span class="screen-label">语音生图</span></a></li>
+</ul>
+</section></section>
 <section class="case-section" id="live-demo"><h2>交互演示</h2><p>可以切换字幕和回复建议，暂停手语数字人，或输入一段描述，调整画面风格与比例。公开版以示例字幕和本地绘图演示流程，不读取麦克风、不连接正式后台。</p></section>
 <section class="case-section"><h2>实际交付</h2><p>已完成界面设计和前端演示；未完成正式后台，也没有开展真实用户测试。</p></section>
 <nav class="next" aria-label="项目导航"><a href="index.html#work">所有项目</a><a href="vr.html">另一个项目：SITE58地下监控室</a></nav></div></main>
