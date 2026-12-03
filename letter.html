@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15201c">
+<meta name="robots" content="noindex">
+<title>一些心里话 · 邓伟</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+:root {
+  color-scheme: light;
+  --frame: #15201c;
+  --paper: #faf7ef;
+  --ink: #2a342e;
+  --muted: #526057;
+  --accent: #335742;
+  --rule: #ccc7b4;
+  --ui: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", SimSun, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: linear-gradient(160deg, #24352d, var(--frame) 55%);
+  font-family: var(--ui);
+}
+.frame {
+  width: min(100% - 2rem, 51rem);
+  margin-inline: auto;
+  padding-block: clamp(1.35rem, 4vw, 3.75rem) clamp(2rem, 6vw, 5.5rem);
+}
+.frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
+  min-height: 2.75rem;
+}
+.back, .frame-note { font-size: .82rem; color: #dce4db; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 2.75rem;
+  color: #f4f7ef;
+  text-decoration-line: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: #91aa96;
+}
+.back:hover { text-decoration-color: currentColor; }
+.back:focus-visible { outline: 2px solid #e6d6af; outline-offset: 4px; }
+.frame-note { letter-spacing: .15em; text-align: right; }
+.paper {
+  background: var(--paper);
+  box-shadow: 0 1.4rem 4rem rgb(0 0 0 / 28%);
+  border: 1px solid #d3cdb8;
+  border-block-start: 4px solid #a99b70;
+  padding: clamp(1.6rem, 6.8vw, 4.85rem) clamp(1rem, 9vw, 5.8rem) clamp(1.8rem, 6vw, 4rem);
+}
+.letter-head { border-block-end: 1px solid var(--rule); padding-block-end: clamp(1.25rem, 4vw, 2.4rem); }
+.kicker {
+  margin: 0 0 1.1rem;
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: .24em;
+  font-weight: 650;
+  color: var(--muted);
+}
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.15rem, 6.8vw, 4.4rem);
+  line-height: 1.18;
+  letter-spacing: .045em;
+  font-weight: 700;
+  color: #223c2d;
+}
+.letter-text { margin-block-start: clamp(1.4rem, 4.2vw, 2.8rem); font-family: var(--serif); }
+.letter-text p {
+  display: flow-root;
+  margin-block: 0 clamp(1.15rem, 3.7vw, 1.85rem);
+  font-size: clamp(1rem, 1.4vw + .66rem, 1.19rem);
+  line-height: 1.95;
+  letter-spacing: .035em;
+  overflow-wrap: break-word;
+}
+.letter-text p::first-letter {
+  float: left;
+  margin: .01em .19em 0 0;
+  font-size: clamp(2.9rem, 7.5vw, 4.4rem);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.letter-text p:last-child { margin-block-end: 0; }
+.letter-end {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-block-start: clamp(1.8rem, 4.6vw, 3rem);
+  color: var(--accent);
+}
+.letter-end::before, .letter-end::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.letter-end svg { width: 2.65rem; height: auto; flex: 0 0 auto; }
+@media (max-width: 355px) {
+  .frame { width: calc(100% - 1.25rem); }
+  .frame-head { gap: .5rem; }
+}
+@media print {
+  body, .paper { background: white; box-shadow: none; }
+  .frame { width: 100%; padding: 0; }
+  .frame-head { display: none; }
+  .paper { padding: 1.4rem; }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="frame-head">
+    <a class="back" href="index.html#about"><span aria-hidden="true">←</span> 返回关于我</a>
+    <span class="frame-note">作品集附信</span>
+  </header>
+
+  <main>
+    <article class="paper" aria-labelledby="letter-title">
+      <header class="letter-head">
+        <p class="kicker" aria-hidden="true">A PERSONAL NOTE</p>
+        <h1 id="letter-title">一些心里话</h1>
+      </header>
+      <div class="letter-text">
+        <p>谢谢您看到这里！看完这些作品，您也许会好奇：这三年，我怎么什么都接触了一点，却没有更早地在一个方向上做深？我也想说说自己是怎么走到这里的。</p>
+        <p>上大学以前，我算是个不太会做题的“小镇做题家”。上了大学，因为专业，我才有机会真正接触电脑，还自己装了第一台电脑。接触的时间不算长，但动手摸索这件事，我有信心。也在学校的校级组织待过一段时间，常用的办公软件都能熟练使用。</p>
+        <p>那几年，我一直在摸索自己到底喜欢什么，想成为什么样的人。我接触了不少以前没做过的事，也遇到了形形色色的人。他们教会我很多，我很感谢他们。学校和专业都比较新，我是这个专业的第一届学生，老师们也在边教边摸索。那时正赶上 AI 技术发展得很快，我有点焦虑，也不知道该往哪儿走，就花了不少时间自己学着用 AI。</p>
+        <p>直到大三，我的导师来到学校，带我真正接触了游戏开发。那是我第一次发现，原来游戏离我这么近，原来我自己也可以做游戏！从那以后，就一发不可收拾。</p>
+        <p>回头看，作品集里这些和游戏有关的内容，基本都是在半年里做出来的。我还想做更多，但找实习的时间已经到了。如果您觉得我还有成长的潜力，我很希望有机会和您一起做游戏，成为同事。也谢谢您愿意读完这些话。</p>
+      </div>
+      <footer class="letter-end" aria-hidden="true">
+        <svg viewBox="0 0 64 45" fill="none" focusable="false">
+          <rect x="5" y="5" width="54" height="35" rx="3" fill="#f1ead8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6.5 8 29 25a5 5 0 0 0 6 0L57.5 8M7 38l18.5-14m13 0L57 38" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="25" r="4.1" fill="#455e49" stroke="#faf7ef" stroke-width="1.2"/>
+        </svg>
+      </footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>
