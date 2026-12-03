@@ -1,7 +1,27 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>邓伟 · 游戏设计作品集</title><meta name="description" content="邓伟的游戏设计作品集，包含 SITE58 地下监控室、见言 JIANYAN 与恐怖医院。"><meta name="theme-color" content="#15201c">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=horror-hospital"><link rel="stylesheet" href="assets/featured.css"><style>.award-film{margin-top:.65rem}.award-film summary{cursor:pointer;font-weight:700}.award-film-player{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-top:.7rem;background:#12191b;border-radius:.5rem}</style></head>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=horror-hospital"><link rel="stylesheet" href="assets/featured.css"><style>.award-film{margin-top:.65rem}.award-film summary{cursor:pointer;font-weight:700}.award-film-player{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-top:.7rem;background:#12191b;border-radius:.5rem}</style><style>
+.about-letter {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  color: inherit;
+  font-size: .88rem;
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: .3em;
+}
+.about-letter:hover { text-decoration-thickness: 2px; }
+.about-letter:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.award-certificate{float:right;display:flex;flex-direction:column;align-items:center;gap:.3rem;width:78px;margin:0 0 .6rem .9rem;font-size:.72rem;color:inherit;text-align:center;line-height:1.15}
+.award-certificate img{display:block;width:74px;height:60px;object-fit:contain;background:#e7e1d4;padding:3px;border:1px solid rgba(85,104,91,.42);border-radius:5px}
+.award-certificate:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.award-film{clear:both}
+</style></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="site-top"><nav class="nav wrap" aria-label="主导航"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="31" height="31">邓伟</a><div class="nav-links"><a href="index.html#work">项目</a><a href="#design-analysis">策划案</a><a href="#about">关于</a><a href="#awards">获奖</a></div></nav></header>
 <main id="main"><section class="hero"><div class="wrap hero-grid">
@@ -57,17 +77,24 @@
 <section class="about" id="about"><div class="wrap about-grid">
 <div><p class="eyebrow">About</p><h2>关于我</h2><p>邓伟 · 数字媒体艺术本科 · 2027 届</p></div>
 <div><p>我在寻找关卡策划或游戏设计方向的实习。现阶段重点练习 UE5 灰盒、基础蓝图交互和玩家引导，也希望把机制和叙事放进同一段可玩的体验里。</p>
-<ul class="tags" aria-label="工具"><li class="tag">Unreal Engine 5</li><li class="tag">Blueprints</li><li class="tag">Figma</li></ul></div>
+<ul class="tags" aria-label="工具"><li class="tag">Unreal Engine 5</li><li class="tag">Blueprints</li><li class="tag">Figma</li></ul>
+<a class="about-letter" href="letter.html">
+  <svg width="19" height="14" viewBox="0 0 24 18" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/>
+    <path d="m2.5 3 8 6.1a2.4 2.4 0 0 0 3 0l8-6.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>
+  一些心里话
+</a></div>
 </div></section>
 <section class="projects wrap" id="awards" aria-labelledby="awards-title">
 <header class="section-head"><h2 id="awards-title">获奖经历</h2></header>
 <div class="cards">
-<article class="project"><div class="project-body"><p class="eyebrow">2026 / 全国决赛二等奖</p><h3>《默匠篾影》</h3><p>米兰设计周中国高校设计学科师生优秀作品展</p><p><small>非命题赛场 · 视频类 · 团队作品</small></p>
+<article class="project"><div class="project-body"><a class="award-certificate" href="assets/certificate-milan.webp" target="_blank" rel="noopener" aria-label="查看《默匠篾影》获奖证书大图（新窗口）"><img src="assets/certificate-milan-small.webp" alt="" width="74" height="60" loading="lazy"><span>证书大图</span></a><p class="eyebrow">2026 / 全国决赛二等奖</p><h3>《默匠篾影》</h3><p>米兰设计周中国高校设计学科师生优秀作品展</p><p><small>非命题赛场 · 视频类 · 团队作品</small></p>
 <details class="award-film">
 <summary>播放获奖纪录片</summary>
 <video class="award-film-player" aria-label="《默匠篾影》获奖纪录片" controls playsinline preload="none" poster="assets/mojiang-mieying-cover.jpg" src="assets/mojiang-mieying.mp4">当前浏览器不支持播放，请升级浏览器。</video>
 </details></div></article>
-<article class="project"><div class="project-body"><p class="eyebrow">2025 / 全国总决赛三等奖</p><h3>《临川四梦·智核元章》</h3><p>第十三届全国大学生数字媒体科技作品及创意竞赛</p><p><small>AIGC 类数字创意作品创作 · 团队作品</small></p><a class="cta" href="https://www.gdc.edu.cn/2025/1128/c248a7363/page.htm">查看学校报道</a></div></article>
+<article class="project"><div class="project-body"><a class="award-certificate" href="assets/certificate-digital-media.webp" target="_blank" rel="noopener" aria-label="查看《临川四梦·智核元章》获奖证书大图（新窗口）"><img src="assets/certificate-digital-media-small.webp" alt="" width="74" height="60" loading="lazy"><span>证书大图</span></a><p class="eyebrow">2025 / 全国总决赛三等奖</p><h3>《临川四梦·智核元章》</h3><p>第十三届全国大学生数字媒体科技作品及创意竞赛</p><p><small>AIGC 类数字创意作品创作 · 团队作品</small></p><a class="cta" href="https://www.gdc.edu.cn/2025/1128/c248a7363/page.htm">查看学校报道</a></div></article>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-row"><span>邓伟 · 游戏设计作品集</span><a href="index.html">作品集首页</a></div></footer>
