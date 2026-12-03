@@ -2,6 +2,13 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>邓伟 · 游戏设计作品集</title><meta name="description" content="邓伟的游戏设计作品集，包含 SITE58 地下监控室、见言 JIANYAN 与恐怖医院。"><meta name="theme-color" content="#15201c">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=horror-hospital"><link rel="stylesheet" href="assets/featured.css"><style>.award-film{margin-top:.65rem}.award-film summary{cursor:pointer;font-weight:700}.award-film-player{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-top:.7rem;background:#12191b;border-radius:.5rem}</style><style>
+.nav-identity{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.nav-resume{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .34rem;color:inherit;white-space:nowrap;text-underline-offset:.28em;font-size:.9rem}
+.nav-resume:hover{color:var(--acid)}
+.resume-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;scroll-margin-top:8rem}
+.resume-actions .resume-preview{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.resume-actions .resume-preview:hover{background:var(--ink);color:var(--paper);border-color:currentColor}
+@media(max-width:460px){.site-top .nav{flex-wrap:wrap;justify-content:flex-start;gap:0 .85rem;padding-block:.3rem .55rem}.site-top .nav-links{flex-basis:100%;flex-wrap:wrap}}
 .about-letter {
   display: inline-flex;
   align-items: center;
@@ -23,7 +30,7 @@
 .award-film{clear:both}
 </style><link rel="stylesheet" href="assets/ai-mv.css"></head>
 <body><a class="skip" href="#main">跳到正文</a>
-<header class="site-top"><nav class="nav wrap" aria-label="主导航"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="31" height="31">邓伟</a><div class="nav-links"><a href="index.html#work">项目</a><a href="#design-analysis">策划案</a><a href="#about">关于</a><a href="#awards">获奖</a></div></nav></header>
+<header class="site-top"><nav class="nav wrap" aria-label="主导航"><div class="nav-identity"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="31" height="31">邓伟</a><a class="nav-resume" href="#resume">简历</a></div><div class="nav-links"><a href="index.html#work">项目</a><a href="#design-analysis">策划案</a><a href="#about">关于</a><a href="#awards">获奖</a></div></nav></header>
 <main id="main"><section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">关卡策划作品集 / 2027</p>
 <h1>空间与交互<span>设计作品集</span></h1>
@@ -78,6 +85,10 @@
 <div><p class="eyebrow">About</p><h2>关于我</h2><p>邓伟 · 数字媒体艺术本科 · 2027 届</p></div>
 <div><p>我在寻找关卡策划或游戏设计方向的实习。现阶段重点练习 UE5 灰盒、基础蓝图交互和玩家引导，也希望把机制和叙事放进同一段可玩的体验里。</p>
 <ul class="tags" aria-label="工具"><li class="tag">Unreal Engine 5</li><li class="tag">Blueprints</li><li class="tag">Figma</li></ul>
+<div class="resume-actions" id="resume" role="group" aria-label="个人简历">
+  <a class="cta resume-preview" href="assets/deng-wei-resume.pdf" target="_blank" rel="noopener" aria-label="预览简历（PDF，新窗口）">预览简历</a>
+  <a class="cta" href="assets/deng-wei-resume.pdf" download="邓伟-个人简历.pdf">下载 PDF</a>
+</div>
 <a class="about-letter" href="letter.html">
   <svg width="19" height="14" viewBox="0 0 24 18" fill="none" aria-hidden="true" focusable="false">
     <rect x="1" y="1" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/>
