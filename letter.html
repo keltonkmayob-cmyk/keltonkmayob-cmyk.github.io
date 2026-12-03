@@ -81,21 +81,12 @@ h1 {
 }
 .letter-text { margin-block-start: clamp(1.4rem, 4.2vw, 2.8rem); font-family: var(--serif); }
 .letter-text p {
-  display: flow-root;
+  text-indent: 2em;
   margin-block: 0 clamp(1.15rem, 3.7vw, 1.85rem);
   font-size: clamp(1rem, 1.4vw + .66rem, 1.19rem);
   line-height: 1.95;
   letter-spacing: .035em;
   overflow-wrap: break-word;
-}
-.letter-text p::first-letter {
-  float: left;
-  margin: .01em .19em 0 0;
-  font-size: clamp(2.9rem, 7.5vw, 4.4rem);
-  font-weight: 700;
-  line-height: .94;
-  letter-spacing: 0;
-  color: var(--accent);
 }
 .letter-text p:last-child { margin-block-end: 0; }
 .letter-end {
