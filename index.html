@@ -28,6 +28,16 @@
 .award-certificate img{display:block;width:74px;height:60px;object-fit:contain;background:#e7e1d4;padding:3px;border:1px solid rgba(85,104,91,.42);border-radius:5px}
 .award-certificate:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .award-film{clear:both}
+button.award-certificate{padding:0;border:0;background:none;cursor:pointer;font-family:inherit}
+.award-certificate:hover span{text-decoration:underline;text-underline-offset:.16em}
+.award-certificate img,.certificate-preview img{-webkit-touch-callout:none;user-select:none}
+.certificate-preview{width:min(92vw,34rem);max-height:90vh;padding:1rem 1.2rem;border:1px solid #718075;border-radius:.65rem;background:#f7f4eb;color:#19221d}
+.certificate-preview::backdrop{background:rgba(13,19,16,.72)}
+.certificate-preview-head{display:flex;justify-content:space-between;align-items:center;gap:.45rem;margin-bottom:.75rem}
+.certificate-preview-head h2{font-size:1rem;margin:0}
+.certificate-preview-head button{min-height:2.75rem;padding:.25rem .6rem;border:1px solid currentColor;border-radius:.28rem;background:transparent;font:inherit;cursor:pointer}
+.certificate-preview img{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;margin:auto;object-fit:contain}
+.certificate-preview p{margin:.75rem 0 0;font-size:.88rem;text-align:center}
 </style><link rel="stylesheet" href="assets/ai-mv.css"></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="site-top"><nav class="nav wrap" aria-label="主导航"><div class="nav-identity"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="31" height="31">邓伟</a><a class="nav-resume" href="assets/deng-wei-resume.pdf" target="_blank" rel="noopener" aria-label="简历（直接打开 PDF，新标签页）">简历</a></div><div class="nav-links"><a href="index.html#work">项目</a><a href="#design-analysis">策划案</a><a href="#about">关于</a><a href="#awards">获奖</a></div></nav></header>
@@ -100,12 +110,12 @@
 <section class="projects wrap" id="awards" aria-labelledby="awards-title">
 <header class="section-head"><h2 id="awards-title">获奖经历</h2></header>
 <div class="cards">
-<article class="project"><div class="project-body"><a class="award-certificate" href="assets/certificate-milan.webp" target="_blank" rel="noopener" aria-label="查看《默匠篾影》获奖证书大图（新窗口）"><img src="assets/certificate-milan-small.webp" alt="" width="74" height="60" loading="lazy"><span>证书大图</span></a><p class="eyebrow">2026 / 全国决赛二等奖</p><h3>《默匠篾影》</h3><p>米兰设计周中国高校设计学科师生优秀作品展</p><p><small>非命题赛场 · 视频类 · 团队作品</small></p>
+<article class="project"><div class="project-body"><button type="button" class="award-certificate" aria-haspopup="dialog" aria-controls="award-certificate-preview" aria-label="预览《默匠篾影》获奖证书" data-certificate-title="《默匠篾影》获奖证书"><img src="assets/certificate-milan.webp?v=preview385" alt="" width="74" height="60" loading="lazy" draggable="false"><span>证书预览</span></button><p class="eyebrow">2026 / 全国决赛二等奖</p><h3>《默匠篾影》</h3><p>米兰设计周中国高校设计学科师生优秀作品展</p><p><small>非命题赛场 · 视频类 · 团队作品</small></p>
 <details class="award-film">
 <summary>播放获奖纪录片</summary>
 <video class="award-film-player" aria-label="《默匠篾影》获奖纪录片" controls playsinline preload="none" poster="assets/mojiang-mieying-cover.jpg" src="assets/mojiang-mieying.mp4">当前浏览器不支持播放，请升级浏览器。</video>
 </details></div></article>
-<article class="project"><div class="project-body"><a class="award-certificate" href="assets/certificate-digital-media.webp" target="_blank" rel="noopener" aria-label="查看《临川四梦·智核元章》获奖证书大图（新窗口）"><img src="assets/certificate-digital-media-small.webp" alt="" width="74" height="60" loading="lazy"><span>证书大图</span></a><p class="eyebrow">2025 / 全国总决赛三等奖</p><h3>《临川四梦·智核元章》</h3><p>第十三届全国大学生数字媒体科技作品及创意竞赛</p><p><small>AIGC 类数字创意作品创作 · 团队作品</small></p><a class="cta" href="https://www.gdc.edu.cn/2025/1128/c248a7363/page.htm">查看学校报道</a></div></article>
+<article class="project"><div class="project-body"><button type="button" class="award-certificate" aria-haspopup="dialog" aria-controls="award-certificate-preview" aria-label="预览《临川四梦·智核元章》获奖证书" data-certificate-title="《临川四梦·智核元章》获奖证书"><img src="assets/certificate-digital-media.webp?v=preview385" alt="" width="74" height="60" loading="lazy" draggable="false"><span>证书预览</span></button><p class="eyebrow">2025 / 全国总决赛三等奖</p><h3>《临川四梦·智核元章》</h3><p>第十三届全国大学生数字媒体科技作品及创意竞赛</p><p><small>AIGC 类数字创意作品创作 · 团队作品</small></p><a class="cta" href="https://www.gdc.edu.cn/2025/1128/c248a7363/page.htm">查看学校报道</a></div></article>
 </div></section>
 <section class="projects wrap" id="ai-mv" data-carousel aria-labelledby="ai-mv-title">
 <header class="section-head"><h2 id="ai-mv-title">AI 音乐影像节选</h2><p>左右滑动查看更多。每首歌可在播放器下方切换中文、日语或英语；歌词可在播放器的字幕菜单中开关。</p></header>
@@ -152,6 +162,27 @@
 <div class="project-body"><p class="eyebrow">AI MV / 三语版本</p><h3>月烛坤</h3>
 <fieldset class="mv-languages"><legend>月烛坤 · 选择语言</legend><label><input type="radio" name="lang-90" value="zh" checked> 中文</label><label><input type="radio" name="lang-90" value="ja"> 日本語</label><label><input type="radio" name="lang-90" value="en"> English</label></fieldset>
 <p class="mv-status muted" role="status" aria-live="polite"></p></div></article></div></section>
+<dialog class="certificate-preview" id="award-certificate-preview" aria-labelledby="award-certificate-title">
+  <div class="certificate-preview-head"><h2 id="award-certificate-title">证书预览</h2><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+  <img alt="" draggable="false"><p>网页预览 · 非原件</p>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('award-certificate-preview');
+  const image = dialog.querySelector('img');
+  const title = document.getElementById('award-certificate-title');
+  document.querySelectorAll('.award-certificate[data-certificate-title]').forEach(button => {
+    button.addEventListener('click', () => {
+      title.textContent = button.dataset.certificateTitle;
+      image.alt = title.textContent + '（网页预览）';
+      image.src = button.querySelector('img').src;
+      if (!dialog.open) dialog.showModal();
+    });
+    button.addEventListener('contextmenu', event => event.preventDefault());
+  });
+  image.addEventListener('contextmenu', event => event.preventDefault());
+})();
+</script>
 </main>
 <footer class="site-footer"><div class="wrap footer-row"><span>邓伟 · 游戏设计作品集</span><a href="index.html">作品集首页</a></div></footer>
 <script src="assets/featured.js?v=model-slide-20261203" defer></script><script src="assets/ai-mv.js" defer></script><script>
