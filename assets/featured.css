@@ -1,0 +1,9 @@
+.featured-track.cards{--gap:1.5rem;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 2 * var(--gap))/3);gap:var(--gap);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding-bottom:.65rem}
+.featured-track > .project{scroll-snap-align:start;min-width:0}
+.featured-controls:not([hidden]){display:flex;justify-content:flex-end;gap:.55rem;margin:0 0 .75rem}
+.featured-controls button{border:1px solid currentColor;border-radius:.5rem;padding:.45rem .85rem;color:inherit;background:transparent;font:inherit;cursor:pointer;min-width:44px;min-height:44px}
+.featured-controls button:disabled{opacity:.38;cursor:default}
+.featured-track:focus-visible,.featured-controls button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:900px){.featured-track.cards{grid-auto-columns:calc((100% - var(--gap))/2)}}
+@media(max-width:740px){.featured-track.cards{--gap:1rem}}
+@media(max-width:540px){.featured-track.cards{grid-auto-columns:100%}}
