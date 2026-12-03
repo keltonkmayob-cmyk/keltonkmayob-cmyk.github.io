@@ -1,7 +1,8 @@
 (() => {
-  const track = document.querySelector('#featured-track');
-  const controls = document.querySelector('.featured-controls');
-  if (!track || !controls) return;
+  for (const section of document.querySelectorAll('[data-carousel]')) {
+  const track = section.querySelector('.featured-track');
+  const controls = section.querySelector('.featured-controls');
+  if (!track || !controls) continue;
   const prev = controls.querySelector('[data-prev]'), next = controls.querySelector('[data-next]');
   const sync = () => {
     const limit = track.scrollWidth - track.clientWidth;
@@ -25,4 +26,5 @@
   track.addEventListener('scroll', sync, {passive:true});
   new ResizeObserver(sync).observe(track);
   sync();
+  }
 })();
