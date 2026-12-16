@@ -7,7 +7,7 @@
 <main id="main"><section class="case-hero case-dark"><div class="wrap"><a class="back" href="index.html#work">返回精选项目</a><p class="eyebrow">Unreal Engine / VR</p><h1>SITE58地下监控室</h1><p class="intro">一段在 VR 场景里可运行的空间交互：玩家通过传送进入地下监控室，靠近控制台并触发按钮，监控画面、灯光与告警状态随操作变化。</p></div></section>
 <div class="wrap case-content">
 <figure class="case-image site58-case-cover"><img class="project-cover" src="assets/site58-cover.webp" alt="暗色地下监控室与成排屏幕，红蓝灯光照亮控制台" width="1400" height="788"><figcaption class="muted">SITE58地下监控室 · 项目封面</figcaption></figure>
-<dl class="facts"><div><dt>项目类型</dt><dd>VR 交互 Demo</dd></div><div><dt>工具</dt><dd>UE5 · Blueprints</dd></div><div><dt>验证</dt><dd>VR 头显运行测试</dd></div></dl>
+<dl class="facts"><div><dt>项目类型</dt><dd>UE5 课程原型</dd></div><div><dt>工具</dt><dd>UE5 · Blueprints</dd></div><div><dt>验证</dt><dd>VR 头显运行测试</dd></div></dl>
 <section class="case-section video-section" aria-labelledby="site58-video-title"><h2 id="site58-video-title">实机交互演示</h2><p>97 秒录屏展示当前原型的 VR 手部、传送移动、按钮操作、监控画面和告警反馈。视频记录的是阶段性成果，不代表完整关卡已经完成。</p>
 <figure class="case-video"><video id="site58-demo" controls preload="metadata" playsinline poster="assets/site58-cover.webp" aria-label="SITE58 地下监控室实机交互演示">当前浏览器不支持视频播放，请升级浏览器后重试。</video><p id="site58-video-status" class="video-status" role="status">正在加载演示视频（约 9.8 MB）…</p><figcaption class="muted">SITE58 地下监控室 · UE5 / OpenXR 实机录屏 · 01:38</figcaption></figure></section>
 <section class="case-section"><h2>交互流程示意</h2><p>用三个步骤拆解已实现的交互。下图是概念绘图，不是实际关卡平面图或运行截图。</p>
@@ -16,6 +16,7 @@
 <li><p class="eyebrow">反馈</p><h3>声音和灯光</h3><p>音效、循环灯光和空间警报用于强化场景反馈。</p></li></ol>
 <figure class="case-image"><img src="assets/vr.svg" alt="绘制的走廊、滑动门与门前触发范围示意" width="760" height="480"><figcaption class="muted">概念示意 · 非 UE5 实机画面</figcaption></figure></section>
 <section class="case-section"><h2>实现与验证</h2><p>我负责 UE5 场景搭建、区域触发、滑动门、音效反馈与视频触发，并在 VR 头显上测试了运行。现有成果是一段交互 Demo，尚未验证完整关卡的路线和节奏。</p></section>
+<section class="case-section" id="review"><h2>为什么把声音放在出口</h2><p>玩家按下按钮后，监控屏出现倒计时，灯光转红并闪烁，警报和逐渐逼近的声音把注意力引向门外。隔间里只有这一条出路。我希望玩家一边等门开，一边又担心门开。</p><p><strong>设计取舍</strong>　最初考虑让玩家逐项学习多套收容规则。受限于体验时长和 VR 操作量，我把触发集中到一个按钮，用声光和门的状态表现后果。</p><p><strong>未实现的构想</strong>　倒计时结束后先让灯光恢复，等到玩家主动跨过门槛才触发惊吓。现有录屏未包含这段演出。</p></section>
 <nav class="next" aria-label="项目导航"><a href="index.html#work">所有项目</a><a href="jianyan.html">下一个项目：见言</a></nav></div></main>
 <footer class="site-footer"><div class="wrap footer-row"><span>邓伟 · 游戏设计作品集</span><a href="index.html">作品集首页</a></div></footer>
 <script>
@@ -29,4 +30,5 @@
 })();
 </script>
 </body></html>
+
 
